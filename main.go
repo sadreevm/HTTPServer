@@ -15,6 +15,12 @@ var httpRequestBodyMap = make(map[int]string)
 var mu sync.Mutex
 
 func handlerSend(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		fmt.Println("method not allowed")
+		return
+	}
+
 	httpRequestBody, err := io.ReadAll(r.Body)
 	if err != nil {
 		fmt.Println("error in reading request:", err)
@@ -30,6 +36,12 @@ func handlerSend(w http.ResponseWriter, r *http.Request) {
 }
 
 func handlerDel(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodDelete {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		fmt.Println("method not allowed")
+		return
+	}
+
 	idG, err := io.ReadAll(r.Body)
 	if err != nil {
 		fmt.Println("error in reading request:", err)
@@ -74,6 +86,12 @@ func handlerAns(w http.ResponseWriter, r *http.Request) {
 }
 
 func handlerGet(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		fmt.Println("method not allowed")
+		return
+	}
+
 	pp.Println("Map with messages:", httpRequestBodyMap)
 	for _, msg := range httpRequestBodyMap {
 		mu.Lock()
@@ -83,6 +101,11 @@ func handlerGet(w http.ResponseWriter, r *http.Request) {
 }
 
 func handlerGetId(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		fmt.Println("method not allowed")
+	}
+
 	temp, err := io.ReadAll(r.Body)
 	if err != nil {
 		fmt.Println("some error in reading request", err)
